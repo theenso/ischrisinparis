@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Chris in Paris?</title>
+<meta name="description" content="A public service. He would have told you anyway.">
+<meta property="og:title" content="Is Chris in Paris?">
+<meta property="og:description" content="A public service. He would have told you anyway.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥖</text></svg>">
+<style>
+:root{--navy:#0a1f5c;--red:#c8102e;--sky:#e4eaf6;--ink:#131b33;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.5 "Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(32px,5vw,52px) 16px;display:grid;gap:36px 44px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.banner{background:var(--red);padding:clamp(36px,6vw,68px) clamp(18px,6vw,80px)}
+.plaque{max-width:860px;margin:auto;background:var(--navy);color:#fff;text-align:center;border:clamp(5px,.8vw,8px) solid #fff;padding:clamp(20px,3vw,32px) 16px}
+h1{margin:0;font-size:clamp(20px,3.4vw,32px);font-weight:400}
+#answer{margin:0;font-size:clamp(56px,14vw,148px);line-height:1.05;font-weight:700}
+#sub{margin:4px 0 0;font-size:clamp(17px,2.4vw,22px)}
+figure{margin:0}
+#meme{display:block;width:100%;height:auto;border:10px solid #fff;box-shadow:0 2px 6px #0a1f5c55}
+#since{margin:14px 0 0}
+.bill{background:var(--paper);padding:24px 22px 28px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 2px 6px #0004;transform:rotate(1.2deg)}
+.bill h2{margin:0;text-align:center;font-size:23px}
+.bill p{margin:0}
+#clock{text-align:center;padding-bottom:14px;border-bottom:1px dashed #777}
+#quote{padding:18px 0;font-size:18px;min-height:8.5em}
+#items{list-style:none;margin:0;padding:12px 0;border:dashed #777;border-width:1px 0}
+#items li,.total{display:flex;justify-content:space-between;gap:16px}
+#items b,.total span+span{white-space:nowrap;font-weight:400}
+.bill .total{font-weight:700;padding-top:12px}
+.bill .small{text-align:center;padding-top:12px}
+button{display:block;width:100%;margin-top:26px;padding:14px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
+button:hover{background:#16348c}
+#report{margin-top:14px;background:var(--red);border-color:var(--red)}
+#report:hover{background:#a00c24}
+button:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:0;color:var(--ink);background:#fff;box-shadow:0 16px 50px #0008}
+dialog::backdrop{background:#0a1f5ccc}
+.band{height:12px;background:var(--red)}
+.sheet{padding:20px 24px 24px}
+.sheet h2{margin:0 0 4px;font-size:26px;line-height:1.2}
+.sheet p{margin:0 0 14px}
+.sheet label{display:block;margin-top:14px;font-weight:700}
+.sheet select{display:block;width:100%;margin-top:4px;padding:11px 10px;border:2px solid var(--navy);border-radius:0;background:#fff;color:inherit;font:inherit}
+.sheet select:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.sheet button{margin-top:18px}
+.sheet .plain{margin-top:10px;background:#fff;color:var(--navy)}
+.sheet .plain:hover{background:var(--sky)}
+#verdict{font-size:24px;line-height:1.3;font-weight:700}
+#verdict:focus{outline:0}
+#stamp{width:max-content;max-width:100%;margin:26px auto;padding:8px 16px;border:4px solid var(--red);color:var(--red);font-size:23px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-5deg)}
+[hidden]{display:none!important}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="plaque">
+    <h1>Is Chris in Paris?</h1>
+    <p id="answer">…</p>
+    <p id="sub"></p>
+  </div>
+</header>
+<main>
+  <figure>
+    <img id="meme" alt="" hidden>
+    <figcaption id="since"></figcaption>
+  </figure>
+  <section>
+    <div class="bill">
+      <h2>Cave du Whine</h2>
+      <p id="clock"></p>
+      <p id="quote" aria-live="polite"></p>
+      <ul id="items"></ul>
+      <p class="total"><span>TOTAL</span><span id="total"></span></p>
+      <p class="small">Moaning compris</p>
+    </div>
+    <button id="again">Another round</button>
+    <button id="report">Report a Chris sighting</button>
+  </section>
+</main>
+
+<dialog id="sighting" aria-labelledby="formtitle">
+  <div class="band"></div>
+  <form class="sheet" id="form">
+    <h2 id="formtitle">Chris sighting report</h2>
+    <p>Bureau of Chris Affairs, Anglo-French Division. Nothing you pick here is sent anywhere.</p>
+    <label>Where did you see him?
+      <select id="where">
+        <option>Near a cheese counter</option>
+        <option>At St Pancras, gazing</option>
+        <option>In the pub, asking about the wine</option>
+        <option>In a meeting that wasn't about Paris</option>
+        <option>In a bakery, disappointed</option>
+        <option>Behind a telly, checking the cabling</option>
+        <option value="paris">In actual Paris</option>
+      </select>
+    </label>
+    <label>What was he doing?
+      <select id="doing">
+        <option>Sighing</option>
+        <option>Shrugging with his whole body</option>
+        <option>Saying “actually, in France…”</option>
+        <option>Showing someone a photo of a bridge</option>
+        <option>Wearing the scarf</option>
+        <option>Explaining how he and the lads did the AV</option>
+        <option>Asking if anyone knows the Chelsea score</option>
+      </select>
+    </label>
+    <label>How long before he mentioned Paris?
+      <select id="wait">
+        <option>Under 5 seconds</option>
+        <option>He was already mid-sentence</option>
+        <option>A full minute</option>
+        <option value="never">He didn't mention it</option>
+      </select>
+    </label>
+    <button>File report</button>
+    <button type="button" class="plain" data-close>Say nothing</button>
+  </form>
+  <div class="sheet" id="result" hidden>
+    <p id="caseno"></p>
+    <p id="verdict" tabindex="-1"></p>
+    <p id="stamp"></p>
+    <button type="button" id="another">Report another sighting</button>
+    <button type="button" class="plain" data-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+// paris.php on the main hosting returns one word: yes, no or maybe. The dates stay there.
+// Must be the exact final address, including www if the site redirects to it.
+const STATUS_URL = "https://enso.se/paris.php";
+
+// Swap the meme files here.
+const STATES = {
+  no: {
+    answer: "Non.", sub: "And he will be mentioning it.",
+    img: "images/placeholder1.svg", alt: "Chris, not in Paris", total: "He'll tell you",
+    quotes: [
+      "Chris is not in Paris. If you haven't heard, you haven't been in the same room as him.",
+      "You didn't need a website for this. You needed to say “hello” to Chris and wait.",
+      "He's not in Paris, but he has just described a sandwich he once had there.",
+      "Today Chris looked at a supermarket baguette and said “no” out loud.",
+      "Somebody said “nice weather”. Chris said it's nicer on the Canal Saint-Martin.",
+      "He isn't in Paris. He's in the kitchen, holding a very ordinary cheese and sighing.",
+      "Chris is fine. He just thinks it's interesting that nobody here takes lunch seriously.",
+      "Not in Paris. Has asked a pub for “just a small carafe of something local”.",
+      "He said “when I was in Paris” four times today. One of those was to a parking meter.",
+      "Chris is currently eating dinner at 6pm like an animal, and wants you to know that.",
+      "Not in Paris, but he is wearing the scarf.",
+      "He has corrected someone's pronunciation of “croissant”. They were ordering a sausage roll.",
+      "If Chris is quiet, don't worry. He's looking at flats in the 11th he can't afford.",
+      "He's not in Paris. He's on the 08:14, comparing it with the Métro.",
+      "Chris would like it noted that this would never happen in Paris. “This” is everything.",
+      "The big man is not in Paris. He is, however, two minutes into the story about the AV job.",
+      "Not in Paris. Ask him how he and the lads pulled off that AV job. Clear your afternoon first.",
+      "Chris walked into a room, looked at the projector and said “who installed this?”",
+      "He's home and can finally watch Chelsea. He's watching Chelsea and wishing he was in Paris.",
+      "The big man isn't in Paris, which is lucky for us. He's the loveliest person here, even mid-moan."
+    ]
+  },
+  maybe: {
+    answer: "Peut-être.", sub: "He's being mysterious. It won't last.",
+    img: "images/placeholder2.svg", alt: "Chris, possibly in Paris", total: "To be confirmed",
+    quotes: [
+      "Unclear. Check whether he's started saying “bof”.",
+      "He has the Eurostar app open, but he always has the Eurostar app open.",
+      "Chris is both in Paris and not in Paris until somebody opens the group chat.",
+      "He's said “I might pop over”. Nobody has ever popped to Paris.",
+      "His passport is out. That could just be for company.",
+      "If your phone buzzes with a photo of a small coffee, that's a yes.",
+      "Check when Chelsea kick off. If the big man is annoyed about it, he's in France.",
+      "Nobody's heard from him for an hour. He's on the Eurostar, or someone asked about the AV job.",
+      "No sign of the big man. If someone near you feels unusually well looked after, he's still here."
+    ]
+  },
+  yes: {
+    answer: "Oui !", sub: "Enjoy the quiet. Photos to follow.",
+    img: "images/placeholder3.svg", alt: "Chris, in Paris", total: "Worth it",
+    quotes: [
+      "Chris is in Paris. You'll have had the photo of the coffee by now.",
+      "He's there. He ordered in French and they answered in English. Don't bring it up.",
+      "In Paris, and already dreading how much he'll have to tell you about it.",
+      "He's in Paris, walking slightly slower than usual, for effect.",
+      "Chris has been in Paris for one hour and has “a little place” he always goes.",
+      "He's in Paris. Complaints will resume at St Pancras.",
+      "The big man is in Paris, missing the Chelsea match, and has told a waiter the score.",
+      "He's in a beautiful Paris bar, asking if they can put the Chelsea match on.",
+      "Someone in Paris shouted “Allez les Bleus”. He now thinks the whole city supports Chelsea.",
+      "Chris is in Paris, explaining how he and the lads did the AV. The man only asked for the salt.",
+      "Paris has the big man today. Please return him in good condition. We're very fond of him."
+    ]
+  }
+};
+
+const ITEMS = [
+  ["Sigh, audible","x3"],["Bread comparison","x2"],["“In Paris, they…”","x9"],
+  ["Shrug, Gallic","x4"],["Remark about butter","x1"],["Wistful look at a train","x1"],
+  ["Unrequested wine fact","x2"],["Photo of a bridge","x17"],["Tutting at a Pret","x1"],
+  ["Story you've heard","x6"],["The AV story, uncut","x1"],["“Me and the lads”","x8"],
+  ["Chelsea score, checked","x12"]
+];
+
+const $ = id => document.getElementById(id);
+const parisTime = () => new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+
+// Add ?preview=yes, ?preview=maybe or ?preview=no to the address to test each version.
+const preview = new URLSearchParams(location.search).get("preview");
+let status = Object.hasOwn(STATES, preview || "") ? preview : null, offline = false;
+
+async function check(){
+  if (preview && status === preview) return;
+  try {
+    const res = await fetch(STATUS_URL, {cache: "no-store", signal: AbortSignal.timeout(8000)});
+    const word = (await res.text()).trim().toLowerCase();
+    if (!res.ok || !Object.hasOwn(STATES, word)) throw new Error("Unexpected status");
+    status = word; offline = false;
+  } catch (err) {
+    console.warn("Chris status unavailable:", err);
+    if (!status) { status = "maybe"; offline = true; }
+  }
+  tick();
+}
+
+function whine(time){
+  const h = +time.slice(0,2);
+  if (h < 6)  return "He's dreaming about it.";
+  if (h < 11) return "Croissant grievance hour.";
+  if (h < 14) return "The two-hour lunch he isn't having.";
+  if (h < 17) return "The afternoon sulk.";
+  if (h < 20) return "Apéro. Officially whine o'clock.";
+  return "Late whine. Notes of regret.";
+}
+
+let state, shownOffline, last;
+function round(){
+  if (!state) return;
+  const q = STATES[state].quotes.filter(x => x !== last);
+  last = q[Math.floor(Math.random() * q.length)];
+  $("quote").textContent = last;
+  const pool = [...ITEMS];
+  $("items").replaceChildren(...[1,2,3].map(() => {
+    const [name, n] = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const li = document.createElement("li"), b = document.createElement("b");
+    b.textContent = n; li.append(name, b); return li;
+  }));
+}
+
+const SINCE = {
+  no: "Days since Chris was last in Paris: ask him. He's counting.",
+  maybe: "Days since Chris was last in Paris: under review.",
+  yes: "Days since Chris was last in Paris: 0. Morale: high."
+};
+
+function tick(){
+  const time = parisTime(), s = status;
+  $("clock").textContent = `Paris time ${time}. ` + (s === "yes" ? "Whine cellar closed." : whine(time));
+  if (!s || (s === state && offline === shownOffline)) return;
+  state = s; shownOffline = offline;
+  const v = STATES[s];
+  $("answer").textContent = v.answer;
+  $("sub").textContent = offline ? "We've lost contact with the Chris satellite." : v.sub;
+  $("meme").src = v.img; $("meme").alt = v.alt; $("meme").hidden = false;
+  $("total").textContent = v.total;
+  $("since").textContent = SINCE[s];
+  document.title = `${v.answer} | Is Chris in Paris?`;
+  round();
+}
+const VERDICTS = [
+  "Thank you. He's already told us.",
+  "Thank you. He told us before it happened.",
+  "Noted. This is the ninth report today, and eight were from Chris.",
+  "We've checked with Chris. He'd like to add 40 minutes of context.",
+  "Your report has been passed to France. France has asked us to stop.",
+  "Confirmed. Please don't approach him with a baguette from a petrol station.",
+  "Confirmed as the big man. Witnesses report a hug.",
+  "Located. He'd stopped to help someone carry something, and now they know about the AV job."
+];
+const STAMPS = ["Classé sans suite", "Déjà vu. Déjà entendu.", "Seen, sighed, delivered", "Keep calm et bof", "Big man, bigger heart"];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function judge(){
+  if ($("wait").value === "never") return ["That wasn't Chris.", "Mistaken identity"];
+  if ($("where").value === "paris") {
+    if (state === "yes") return ["Correct. He's there, and he'd be thrilled that you noticed.", "Vu à Paris"];
+    if (state === "maybe") return ["Interesting. That's more than he's told this website.", "Affaire en cours"];
+    return ["Impossible. This website says no, and this website has a domain name.", "Non"];
+  }
+  if (state === "yes") return ["He's in Paris. You've seen a different man sulking.", "Wrong Chris"];
+  return [pick(VERDICTS), pick(STAMPS)];
+}
+
+function showForm(){ $("form").hidden = false; $("result").hidden = true; }
+$("report").onclick = () => { showForm(); $("sighting").showModal(); };
+$("another").onclick = () => { showForm(); $("where").focus(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $("sighting").close());
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const [verdict, stamp] = judge(), no = "75-" + (1000 + Math.floor(Math.random() * 9000));
+  $("caseno").textContent = `Case ${no}. Filed ${parisTime()}, Paris time.`;
+  $("verdict").textContent = verdict;
+  $("stamp").textContent = stamp;
+  $("form").hidden = true; $("result").hidden = false; $("verdict").focus();
+};
+
+$("again").onclick = round;
+tick();
+setInterval(tick, 5000);
+check();
+setInterval(check, 10 * 60 * 1000);
+</script>
+</body>
+</html>
